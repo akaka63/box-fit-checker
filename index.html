@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梱包サイズ計算機</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/base.css">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="app-header"><h1>梱包サイズ計算機</h1></header>
+<main>
+  <div class="grid-2">
+    <section class="card">
+      <h2>箱の内寸（cm）</h2>
+      <div class="fields-3">
+        <div><label for="bL">縦</label><input type="number" id="bL" min="0" step="0.1" value="40"></div>
+        <div><label for="bW">横</label><input type="number" id="bW" min="0" step="0.1" value="30"></div>
+        <div><label for="bH">高さ</label><input type="number" id="bH" min="0" step="0.1" value="20"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>荷物の外寸（cm）</h2>
+      <div class="fields-3">
+        <div><label for="iL">縦</label><input type="number" id="iL" min="0" step="0.1" value="25"></div>
+        <div><label for="iW">横</label><input type="number" id="iW" min="0" step="0.1" value="35"></div>
+        <div><label for="iH">高さ</label><input type="number" id="iH" min="0" step="0.1" value="18"></div>
+      </div>
+    </section>
+  </div>
+  <section class="card">
+    <div id="summary"></div>
+    <h2>向きごとの判定</h2>
+    <p class="muted small">荷物の縦・横・高さを箱のどの辺に合わせるか、6通りの向きをすべて比較します。余りがマイナスの方向ははみ出しています。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>向き（箱の縦×横×高さ に合わせる荷物の辺）</th><th class="num">縦の余り</th><th class="num">横の余り</th><th class="num">高さの余り</th><th>判定</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<p class="memory-note">入力内容はこのタブのメモリにだけ保持され、再読み込みすると消えます。</p>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
